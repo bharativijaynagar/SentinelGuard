@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SentinelGuard dashboard</title><style>
+:root{--bg:#f3f6f8;--ink:#13293d;--card:#fff;--hit:#0f766e;--miss:#c2410c;--line:#c9d5de}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1b27;--ink:#e6eef4;--card:#162836;--hit:#4fd1c0;--miss:#fb923c;--line:#2d4557}}
+body{margin:0 auto;max-width:760px;padding:20px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+h1{margin:0;font-size:2rem}h2{font-size:1.15rem;margin:32px 0 10px}
+.dots{display:flex;flex-wrap:wrap;gap:6px}.dots i{width:18px;height:18px;border-radius:50%;background:var(--hit)}
+.dots i.m{background:none;border:3px solid var(--miss);box-sizing:border-box}
+table{width:100%;border-collapse:collapse;background:var(--card)}td,th{border:1px solid var(--line);padding:10px;text-align:left}
+</style>
+<h1>SentinelGuard</h1><p>Credit card fraud detection with XGBoost</p>
+<h2>The model caught 57 of 71 frauds</h2><div class="dots" role="img" aria-label="57 frauds caught, 14 missed"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i><i class="m"></i></div>
+<p>Filled: caught (57). Outline: missed (14).</p>
+<h2>Test performance</h2><table>
+<tr><th>Recall (share of frauds caught)</th><td>80.3%</td></tr>
+<tr><th>Precision (share of alerts that were fraud)</th><td>67.1%</td></tr>
+<tr><th>F1-score</th><td>0.731</td></tr><tr><th>PR-AUC</th><td>0.786</td></tr>
+<tr><th>Alert threshold</th><td>0.49</td></tr></table>
+<h2>All 42,559 test transactions</h2><table>
+<tr><th></th><th>Not flagged</th><th>Flagged</th></tr>
+<tr><th>Genuine</th><td>42,460</td><td>28 false alarms</td></tr>
+<tr><th>Fraud</th><td>14 missed</td><td>57 caught</td></tr></table>
+<h2>Baseline</h2><p>Logistic Regression scored a PR-AUC of 0.697 on the validation set. This is a different set from the test results above, so don't compare the two directly.</p>
+</html>

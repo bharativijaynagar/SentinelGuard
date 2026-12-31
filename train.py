@@ -1,3 +1,4 @@
+import glob
 import joblib
 import numpy as np
 import pandas as pd
@@ -13,7 +14,8 @@ from xgboost import XGBClassifier
 COST_MISSED_FRAUD = 100
 COST_FALSE_ALARM = 5
 
-df = pd.read_csv("creditcard.csv").drop_duplicates()
+found = glob.glob("/kaggle/input/**/creditcard.csv", recursive=True) or ["creditcard.csv"]
+df = pd.read_csv(found[0]).drop_duplicates()
 X, y = df.drop(columns="Class"), df["Class"]
 
 # 70% train, 15% validation, 15% test
