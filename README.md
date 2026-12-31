@@ -33,3 +33,4 @@ Import SentinelGuard.ipynb (File > Import Notebook), add the Credit Card Fraud D
 
 ## Dashboard
 Open dashboard.html in a browser. It shows the saved test results (it is not live).
+https://bharativijaynagar.github.io/SentinelGuard/dashboard.html
